@@ -74,3 +74,4 @@ git push origin --tags			# 提交本地所有的标签
 ~~~
 git  checkout v1.0   # 此时会指向打v1.0标签时的代码状态，（但现在处于一个空的分支上）
 ~~~
+ git checkout .
