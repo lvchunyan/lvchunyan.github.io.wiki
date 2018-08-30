@@ -32,6 +32,27 @@ getStartTime: function (starTime) {
             这两个方法应用于浏览器的历史记录站，在当前已有的back、forward、go 的基础之上，它们提供了对历史记录进行修改的功能。只是当它们执行修改是，虽然改变了当前的URL，但你浏览器不会立即向后端发送请求。
 
            history模式，会出现404 的情况，需要后台配置。
+``` 
+
+window.history.pushState(state, title, url) 
+// state：需要保存的数据，这个数据在触发popstate事件时，可以在event.state里获取
+// title：标题，基本没用，一般传 null
+// url：设定新的历史记录的 url。新的 url 与当前 url 的 origin 必须是一樣的，否则会抛出错误。url可以是绝对路径，也可以是相对路径。
+//如 当前url是 https://www.baidu.com/a/,执行history.pushState(null, null, './qq/')，则变成 https://www.baidu.com/a/qq/，
+//执行history.pushState(null, null, '/qq/')，则变成 https://www.baidu.com/qq/
+
+window.history.replaceState(state, title, url)
+// 与 pushState 基本相同，但她是修改当前历史记录，而 pushState 是创建新的历史记录
+
+window.addEventListener("popstate", function() {
+    // 监听浏览器前进后退事件，pushState 与 replaceState 方法不会触发              
+});
+
+window.history.back() // 后退
+window.history.forward() // 前进
+window.history.go(1) // 前进一步，-2为后退两步，window.history.lengthk可以查看当前历史堆栈中页面的数量
+
+```
 
     二、404 错误
 
