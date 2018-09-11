@@ -1,3 +1,9 @@
+前端快速开发手册 [asoco书册](http://dashboard.asoco.com.cn/#/%E5%89%8D%E7%AB%AF/%E5%89%8D%E7%AB%AF%E5%BF%AB%E9%80%9F%E5%BC%80%E5%8F%91%E6%89%8B%E5%86%8C)
+
+前端项目模板地址 [模板地址](http://gitlab.asoco.com.cn/yaojiewei/vue-template)
+
+
+
 ### 1. vue A对象赋值给B对象，修改B属性会影响到A问题：
 * 由于写惯了后台代码，对于前端中A对象赋值给B对象，修改B属性会影响到A问题开始以为会像后台代码一样重新创建一个引用对象。
 * 实际在vue中  this.A = this.B,没有进行深层赋值，只是把this.A的地址指向了与this.B相同的地址，所有对于A的修改会影响到B。
